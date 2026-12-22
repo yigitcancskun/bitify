@@ -5,10 +5,19 @@ import type { AppState, AvatarStats, LeaderboardResponse, LeaderboardSort } from
 
 export const isDemo = process.env.NEXT_PUBLIC_USE_BACKEND !== "true";
 
-const STATE_KEY = "bitify_demo_state";
+const STATE_KEY = "bitify_demo_state_v2";
 const FRONT = "/demo-avatar-front.svg";
 const BACK = "/demo-avatar-back.svg";
 const STATS: AvatarStats = { muscle: 46, fat: 28, tone: 41 };
+
+const SAMPLE_AVATAR = {
+  id: "demo-avatar",
+  day_number: 1,
+  image_url: FRONT,
+  views: { front: FRONT, back: BACK },
+  stats: STATS,
+  wiro_status: "completed"
+};
 
 const RIVALS: Array<{ name: string; streak: number; stats: AvatarStats }> = [
   { name: "Sample_Falcon", streak: 12, stats: { muscle: 61, fat: 19, tone: 58 } },
@@ -27,9 +36,20 @@ function isoDate(daysAgo: number) {
 
 function initialState(): AppState {
   return {
-    profile: { id: "demo-user", username: "Demo", xp: 120, level: 2, credits: 3, streak_count: 4 },
-    current_avatar: null,
-    avatar_history: [],
+    // Profile and avatar are filled in already, so visitors skip every setup step.
+    profile: {
+      id: "demo-user",
+      username: "Demo",
+      xp: 120,
+      level: 2,
+      credits: 3,
+      streak_count: 4,
+      age: 24,
+      height_cm: 175,
+      weight_kg: 72
+    },
+    current_avatar: SAMPLE_AVATAR,
+    avatar_history: [SAMPLE_AVATAR],
     recent_logs: [1, 2, 3, 4, 6, 7, 9, 12, 15, 18].map((daysAgo) => ({
       id: `demo-log-${daysAgo}`,
       log_date: isoDate(daysAgo),
@@ -62,17 +82,7 @@ export const demoApi = {
   },
 
   generateAvatar() {
-    const state = load();
-    const avatar = {
-      id: "demo-avatar",
-      day_number: 1,
-      image_url: FRONT,
-      views: { front: FRONT, back: BACK },
-      stats: STATS,
-      wiro_status: "completed"
-    };
-    const next = save({ ...state, current_avatar: avatar, avatar_history: [avatar] });
-    return { mode: "demo", state: next, avatar_version: avatar };
+    return { mode: "demo", state: load(), avatar_version: SAMPLE_AVATAR };
   },
 
   submitCheckin(input: { workout: boolean; diet: boolean; waterLiters: number }): AppState {

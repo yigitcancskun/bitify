@@ -64,12 +64,6 @@ export default function AvatarPage() {
     };
   }, [pendingTaskId, setError, setState]);
 
-  async function showSampleAvatar() {
-    if (!state) return;
-    const result = await generateAvatar({ userId: state.profile.id, frontUrl: "" });
-    setState(result.state);
-  }
-
   async function generate() {
     if (!state || !front || !back) {
       setError("Please upload both front and back body photos.");
@@ -110,7 +104,7 @@ export default function AvatarPage() {
       <RouteGate state={state} booting={booting} pathname="/avatar" />
       <section className="grid gap-5 lg:grid-cols-[1fr_1fr]">
         {isDemo ? (
-          <DemoAvatarPanel done={hasCreatedAvatar(state)} onShow={showSampleAvatar} />
+          <DemoAvatarPanel />
         ) : (
           <UploadPanel
             front={front}
