@@ -9,8 +9,8 @@ Built with Next.js (frontend), FastAPI (backend), Supabase (database and storage
 
 ## Demo mode
 
-By default the frontend runs on sample data. It makes no backend or AI calls,
-asks for no password or photo, and keeps what you type in your own browser.
+By default the frontend runs on sample data. It makes no backend or AI calls.
+Visitors see a notice, then browse with a ready-made sample profile: no sign-up, password or photo.
 
 ```bash
 cd frontend
