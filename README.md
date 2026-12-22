@@ -9,7 +9,7 @@ Built with Next.js (frontend), FastAPI (backend), Supabase (database and storage
 
 ## Demo mode
 
-When `NEXT_PUBLIC_API_BASE_URL` is not set, the frontend runs on sample data. It makes no backend or AI calls,
+By default the frontend runs on sample data. It makes no backend or AI calls,
 asks for no password or photo, and keeps what you type in your own browser.
 
 ```bash
@@ -20,7 +20,7 @@ npm run build && npm start   # http://localhost:5558
 
 ### Deploy on Vercel
 
-Import the repository, set **Root Directory** to `frontend` and add no environment variables.
+`vercel.json` deploys only the frontend. No environment variables are needed.
 
 ## Running the original app
 
@@ -28,7 +28,7 @@ This needs your own Supabase project and Wiro account.
 
 ```bash
 make install
-cp frontend/.env.example frontend/.env.local   # set NEXT_PUBLIC_API_BASE_URL=http://localhost:7778
+cp frontend/.env.example frontend/.env.local   # set NEXT_PUBLIC_USE_BACKEND=true
 cp backend/.env.example backend/.env           # fill in Supabase and Wiro values
 make fe
 make be
