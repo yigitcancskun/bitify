@@ -1,8 +1,9 @@
 // Demo mode: the site runs with sample data and never calls the backend.
-// It is on whenever NEXT_PUBLIC_API_BASE_URL is not set.
+// It is on unless NEXT_PUBLIC_USE_BACKEND is "true". A separate switch keeps an old
+// NEXT_PUBLIC_API_BASE_URL in the hosting settings from turning the backend on.
 import type { AppState, AvatarStats, LeaderboardResponse, LeaderboardSort } from "@/lib/api";
 
-export const isDemo = !process.env.NEXT_PUBLIC_API_BASE_URL;
+export const isDemo = process.env.NEXT_PUBLIC_USE_BACKEND !== "true";
 
 const STATE_KEY = "bitify_demo_state";
 const FRONT = "/demo-avatar-front.svg";
