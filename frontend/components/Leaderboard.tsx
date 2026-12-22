@@ -2,6 +2,7 @@
 
 import { Activity, Flame, Gauge, UserRound } from "lucide-react";
 import type { LeaderboardRow, LeaderboardSort } from "@/lib/api";
+import { isDemo } from "@/lib/demo";
 
 const sortOptions: Array<{ key: LeaderboardSort; label: string; metricLabel: string }> = [
   { key: "streak", label: "Streak", metricLabel: "Days" },
@@ -36,7 +37,9 @@ export function Leaderboard({
       <header className="glass-panel rounded-3xl p-5">
         <p className="text-sm text-slate-600">Community</p>
         <h1 className="text-3xl text-slate-900">Leaderboard</h1>
-        <p className="mt-2 text-slate-700">Anonymous users ranked from live profile and body-score data.</p>
+        <p className="mt-2 text-slate-700">
+          {isDemo ? "Sample data: these users are made up." : "Anonymous users ranked from live profile and body-score data."}
+        </p>
       </header>
 
       <div className="glass-panel rounded-3xl p-4">
