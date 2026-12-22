@@ -1,3 +1,5 @@
+import { demoApi, isDemo } from "@/lib/demo";
+
 export type Profile = {
   id: string;
   username: string;
@@ -72,6 +74,7 @@ async function parseResponse<T>(response: Response): Promise<T> {
 }
 
 export async function createAnonymousSession(username?: string): Promise<AppState> {
+  if (isDemo) return demoApi.startSession();
   const response = await fetch(`${API_BASE}/api/session/anonymous`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -81,6 +84,7 @@ export async function createAnonymousSession(username?: string): Promise<AppStat
 }
 
 export async function registerWithPassword(username: string, password: string): Promise<AppState> {
+  if (isDemo) return demoApi.startSession();
   const response = await fetch(`${API_BASE}/api/auth/register`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -90,6 +94,7 @@ export async function registerWithPassword(username: string, password: string): 
 }
 
 export async function loginWithPassword(username: string, password: string): Promise<AppState> {
+  if (isDemo) return demoApi.startSession();
   const response = await fetch(`${API_BASE}/api/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -99,6 +104,7 @@ export async function loginWithPassword(username: string, password: string): Pro
 }
 
 export async function uploadPhotos(userId: string, front: File, back?: File | null): Promise<{ front_url: string; back_url: string | null }> {
+  if (isDemo) return { front_url: "", back_url: null };
   const form = new FormData();
   form.append("user_id", userId);
   form.append("front", front);
@@ -113,6 +119,7 @@ export async function generateAvatar(input: {
   backUrl?: string | null;
   spendCredit?: boolean;
 }): Promise<{ mode: string; task_id?: string; state: AppState; avatar_version?: AvatarVersion }> {
+  if (isDemo) return demoApi.generateAvatar();
   const response = await fetch(`${API_BASE}/api/avatar/generate`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -133,16 +140,22 @@ export async function getAvatarTask(taskId: string): Promise<{
   avatar_version: AvatarVersion;
   state: AppState | null;
 }> {
+  if (isDemo) {
+    const { avatar_version, state } = demoApi.generateAvatar();
+    return { task_id: taskId, status: "completed", output_url: avatar_version.image_url, avatar_version, state };
+  }
   const response = await fetch(`${API_BASE}/api/avatar/task/${taskId}`);
   return parseResponse(response);
 }
 
 export async function getState(userId: string): Promise<AppState> {
+  if (isDemo) return demoApi.getState();
   const response = await fetch(`${API_BASE}/api/me/state?user_id=${encodeURIComponent(userId)}`);
   return parseResponse<AppState>(response);
 }
 
 export async function getLeaderboard(userId: string, sort: LeaderboardSort): Promise<LeaderboardResponse> {
+  if (isDemo) return demoApi.getLeaderboard(sort);
   const params = new URLSearchParams({ user_id: userId, sort });
   const response = await fetch(`${API_BASE}/api/leaderboard?${params.toString()}`);
   return parseResponse<LeaderboardResponse>(response);
@@ -154,6 +167,7 @@ export async function submitCheckin(input: {
   diet: boolean;
   waterLiters: number;
 }): Promise<AppState> {
+  if (isDemo) return demoApi.submitCheckin(input);
   const response = await fetch(`${API_BASE}/api/checkins/today`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -173,6 +187,7 @@ export async function completeProfile(input: {
   heightCm: number;
   weightKg: number;
 }): Promise<AppState> {
+  if (isDemo) return demoApi.completeProfile(input);
   const response = await fetch(`${API_BASE}/api/profile/complete`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

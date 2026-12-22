@@ -4,10 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import { AlertCircle } from "lucide-react";
 import { AppChrome } from "@/components/AppChrome";
 import { AvatarCard } from "@/components/AvatarCard";
+import { DemoAvatarPanel } from "@/components/DemoAvatarPanel";
 import { FlowFooter } from "@/components/FlowFooter";
 import { RouteGate } from "@/components/RouteGate";
 import { UploadPanel } from "@/components/UploadPanel";
 import { generateAvatar, getAvatarTask, uploadPhotos } from "@/lib/api";
+import { isDemo } from "@/lib/demo";
 import { hasCreatedAvatar } from "@/lib/flow";
 import { useFitnessSession } from "@/lib/session";
 
@@ -23,6 +25,7 @@ export default function AvatarPage() {
 
   const message = useMemo(() => {
     if (error) return error;
+    if (isDemo) return "This avatar and its scores are samples. No photo is needed and no AI model is called.";
     if (!state?.current_avatar?.image_url && state?.current_avatar?.wiro_status !== "running") {
       return "Upload your photos. Your avatar, views, and scores will appear here.";
     }
@@ -60,6 +63,12 @@ export default function AvatarPage() {
       window.clearInterval(interval);
     };
   }, [pendingTaskId, setError, setState]);
+
+  async function showSampleAvatar() {
+    if (!state) return;
+    const result = await generateAvatar({ userId: state.profile.id, frontUrl: "" });
+    setState(result.state);
+  }
 
   async function generate() {
     if (!state || !front || !back) {
@@ -100,14 +109,18 @@ export default function AvatarPage() {
     <AppChrome>
       <RouteGate state={state} booting={booting} pathname="/avatar" />
       <section className="grid gap-5 lg:grid-cols-[1fr_1fr]">
-        <UploadPanel
-          front={front}
-          back={back}
-          loading={loading}
-          onFrontChange={setFront}
-          onBackChange={setBack}
-          onGenerate={generate}
-        />
+        {isDemo ? (
+          <DemoAvatarPanel done={hasCreatedAvatar(state)} onShow={showSampleAvatar} />
+        ) : (
+          <UploadPanel
+            front={front}
+            back={back}
+            loading={loading}
+            onFrontChange={setFront}
+            onBackChange={setBack}
+            onGenerate={generate}
+          />
+        )}
         <div className="lg:order-first">
           <AvatarCard avatar={state.current_avatar} busy={busy} streakCount={state.profile.streak_count} />
         </div>
