@@ -16,14 +16,14 @@ check-ins with a community leaderboard.
 
 Built with Next.js (frontend), FastAPI (backend), Supabase (database and storage) and Wiro (image model).
 
-<!-- sahne: akis -->
+<p align="center"><img src="assets/readme/akis.gif" width="840" alt="A night arcade. A clothed pixel character feeds a front and a back photo into a machine and a matching avatar appears on its screen. Next to it, a panel titled &quot;sample profile&quot; shows Muscle 46, Fat 28 and Tone 41, a ticked day, and the Demo row on a small leaderboard."></p>
 
 The pictures follow one sample profile, `Demo`, from two photos to a place on a leaderboard. The character and the
 profile are illustrative, and the photo steps belong to the original app, which is no longer running.
 
 ## 1. Two photos, one avatar
 
-<!-- sahne: avatar -->
+<p align="center"><img src="assets/readme/avatar.gif" width="840" alt="A front photo and a back photo go into an image model together with a default head. The plain background is removed and a clothed front-view avatar remains. The back view next to it is a fixed image taken from a shelf."></p>
 
 The original app asked for a front and a back photo and sent both to an image model through Wiro. The prompt asked it
 to keep the body as it is, use a default head instead of the one in the photo, and dress the avatar in black shorts.
@@ -35,7 +35,7 @@ values, 46, 28 and 41.
 
 ## 2. One day ticked off
 
-<!-- sahne: gunluk -->
+<p align="center"><img src="assets/readme/gunluk.gif" width="840" alt="In the Log today panel a workout is ticked, water stands at 2.00 L and Nutrition is locked. After Check in, four slips appear: Muscle +2, Fat -1, Tone +1, +50 XP. The streak goes from 4 to 5 and the daily score is 80. The character's body does not change."></p>
 
 A check-in changes the numbers by fixed rules, with no photo and no model. In the original backend, a workout with
 2 litres of water adds 2 to muscle and 1 to tone, takes 1 off fat and earns 50 XP. The demo only moves the streak and
@@ -43,7 +43,7 @@ the daily score chart.
 
 ## 3. A place in the list
 
-<!-- sahne: siralama -->
+<p align="center"><img src="assets/readme/siralama.gif" width="840" alt="A leaderboard sorted by streak: Sample_Falcon 12, Sample_Otter 8, Sample_Lynx 6, Demo, Sample_Heron 3, Sample_Badger 1. Demo goes from 4 to 5 days and stays in fourth place. A line below says the sample users are made up."></p>
 
 The leaderboard can be sorted by streak, muscle, lower fat or tone. In the demo the other users are made up, and after
 today's check-in `Demo` has a 5-day streak and is still fourth.
