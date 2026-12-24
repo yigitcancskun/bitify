@@ -16,7 +16,7 @@ check-ins with a community leaderboard.
 
 Built with Next.js (frontend), FastAPI (backend), Supabase (database and storage) and Wiro (image model).
 
-<p align="center"><img src="assets/readme/akis.gif" width="840" alt="A night arcade. A clothed pixel character feeds a front and a back photo into a machine and a matching avatar appears on its screen. Next to it, a panel titled &quot;sample profile&quot; shows Muscle 46, Fat 28 and Tone 41, a fifth ticked day, and the Demo row on a small leaderboard."></p>
+<p align="center"><img src="assets/readme/akis.gif" width="840" alt="A night arcade. A clothed pixel character feeds a front and a back photo into a machine and a matching avatar appears on its screen. Next to it, a panel titled &quot;sample profile&quot; shows Muscle 46, Fat 28 and Tone 41, five ticked days in a row, and the Demo row on a small leaderboard."></p>
 
 The pictures follow one sample profile, `Demo`, from two photos to a place on a leaderboard. The character and the
 profile are illustrative, and the photo steps belong to the original app, which is no longer running.
