@@ -1,5 +1,14 @@
 # Bitify
 
+<p align="left">
+  <a href="https://github.com/yigitcancskun/bitify"><img src="https://img.shields.io/badge/GitHub-yigitcancskun%2Fbitify-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" /></a>
+  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase" />
+  <a href="https://bitify-eight.vercel.app"><img src="https://img.shields.io/badge/Live%20demo-000000?style=flat-square&logo=vercel&logoColor=white" alt="Live demo" /></a>
+</p>
+
 **A hackathon project that is no longer developed.** The live services behind it are not running.
 
 Bitify turns body photos into a fitness avatar, scores muscle, fat and tone with an AI model, and tracks daily
