@@ -16,6 +16,42 @@ check-ins with a community leaderboard.
 
 Built with Next.js (frontend), FastAPI (backend), Supabase (database and storage) and Wiro (image and scoring models).
 
+<!-- sahne: akis -->
+
+The pictures follow one sample profile, `Demo`, from two photos to a place on a leaderboard. The character and the
+profile are illustrative, and the photo steps belong to the original app, which is no longer running.
+
+## 1. Two photos, one avatar
+
+<!-- sahne: avatar -->
+
+The original app asked for a front and a back photo and sent both to an image model through Wiro. The prompt asked it
+to keep the body as it is, use a default head instead of the one in the photo, and dress the avatar in black shorts.
+Only the front view was generated; the back view is the same fixed image for everyone.
+
+## 2. Three numbers
+
+<!-- sahne: skorlar -->
+
+Muscle, fat and tone were meant to come from a scoring model. The code that calls it is written but never used: the
+backend gives every new avatar the same values, 68, 45 and 48. The sample profile in the demo has its own made-up
+values, 46, 28 and 41.
+
+## 3. One day ticked off
+
+<!-- sahne: gunluk -->
+
+A check-in changes the numbers by fixed rules, with no photo and no model. In the original backend, a workout with
+2 litres of water adds 2 to muscle and 1 to tone, takes 1 off fat and earns 50 XP. The demo only moves the streak and
+the daily score chart.
+
+## 4. A place in the list
+
+<!-- sahne: siralama -->
+
+The leaderboard can be sorted by streak, muscle, lower fat or tone. In the demo the other users are made up, and after
+today's check-in `Demo` has a 5-day streak and is still fourth.
+
 ## Demo mode
 
 By default the frontend runs on sample data. It makes no backend or AI calls.
