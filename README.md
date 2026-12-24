@@ -11,10 +11,10 @@
 
 **A hackathon project that is no longer developed.** The live services behind it are not running.
 
-Bitify turns body photos into a fitness avatar, scores muscle, fat and tone with an AI model, and tracks daily
+Bitify turns body photos into a fitness avatar, shows muscle, fat and tone as three numbers, and tracks daily
 check-ins with a community leaderboard.
 
-Built with Next.js (frontend), FastAPI (backend), Supabase (database and storage) and Wiro (image and scoring models).
+Built with Next.js (frontend), FastAPI (backend), Supabase (database and storage) and Wiro (image model).
 
 <!-- sahne: akis -->
 
@@ -29,15 +29,11 @@ The original app asked for a front and a back photo and sent both to an image mo
 to keep the body as it is, use a default head instead of the one in the photo, and dress the avatar in black shorts.
 Only the front view was generated; the back view is the same fixed image for everyone.
 
-## 2. Three numbers
-
-<!-- sahne: skorlar -->
-
-Muscle, fat and tone were meant to come from a scoring model. The code that calls it is written but never used: the
-backend gives every new avatar the same values, 68, 45 and 48. The sample profile in the demo has its own made-up
+The three numbers next to the avatar were meant to come from a scoring model, but the code that calls it is never used:
+the backend gives every new avatar the same values, 68, 45 and 48. The sample profile in the demo has its own made-up
 values, 46, 28 and 41.
 
-## 3. One day ticked off
+## 2. One day ticked off
 
 <!-- sahne: gunluk -->
 
@@ -45,7 +41,7 @@ A check-in changes the numbers by fixed rules, with no photo and no model. In th
 2 litres of water adds 2 to muscle and 1 to tone, takes 1 off fat and earns 50 XP. The demo only moves the streak and
 the daily score chart.
 
-## 4. A place in the list
+## 3. A place in the list
 
 <!-- sahne: siralama -->
 
