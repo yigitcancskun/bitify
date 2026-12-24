@@ -39,7 +39,8 @@ values, 46, 28 and 41.
 
 A check-in changes the numbers by fixed rules, with no photo and no model. In the original backend, a workout with
 2 litres of water adds 2 to muscle and 1 to tone, takes 1 off fat and earns 50 XP. The demo only moves the streak and
-the daily score chart.
+the daily score chart. The score of 80 is 40 for the workout, 10 for the water and a fixed 30 for nutrition, which
+cannot be logged.
 
 ## 3. A place in the list
 
